@@ -11,3 +11,7 @@
 <br>
 
 ### 3. PR에 대한 빌드 테스트 구성하기
+
+<br>
+
+### 4. Freestyle Project로 구성했던 Job을 Pipeline으로 바꿔보기
