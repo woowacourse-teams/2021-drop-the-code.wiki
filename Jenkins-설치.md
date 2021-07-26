@@ -1,4 +1,7 @@
 # 배포 자동화
+### 서버 환경
+* Ubuntu 18.04
+* EC2 t2.medium 100GB
 
 ## 1. Jenkins 설치
 #### jenkins 설치를 위해 repository key 등록
