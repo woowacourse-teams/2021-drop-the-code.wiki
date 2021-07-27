@@ -7,14 +7,14 @@
 
 ### 백엔드 학습 공유
 <details>
-<summary>APPLICATION</summary>
+<summary>Application</summary>
 <div markdown="1">
 
 </div>
 </details>
 
 <details>
-<summary>INFRA</summary>
+<summary>Infra</summary>
 <div markdown="1">
 
 ### Jenkins
