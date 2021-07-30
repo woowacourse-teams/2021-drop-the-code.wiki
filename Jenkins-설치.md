@@ -77,3 +77,4 @@ initialAdminPassword 선택
 * jenkins 할아버지가 보인다면 설치 완료!
 <img width="1426" alt="스크린샷 2021-07-23 오후 11 03 15" src="https://user-images.githubusercontent.com/32974201/126793389-e5f76fb6-8292-44d6-8171-9444636acaa6.png">
 
+* [2. Jenkins 설정](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/Jenkins-%EC%84%A4%EC%A0%95)
