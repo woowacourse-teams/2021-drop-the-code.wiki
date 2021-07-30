@@ -20,12 +20,12 @@ sudo apt-get update
 
 #### Java JDK 8 설치
 ```
-sudo apt-get install openjdk-8-jdk
+sudo apt-get install -y openjdk-8-jdk
 ```
 
 #### Jenkins 패키지 설치
 ```
-sudo apt-get install jenkins
+sudo apt-get install -y jenkins
 ```
 
 #### Jenkins 설치 확인
