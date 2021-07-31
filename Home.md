@@ -1,4 +1,6 @@
 # Release Notes
+[drop-the-code Semantic Versioning Principle](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/Drop-the-code-Semantic-Versioning)
+
 이 어플리케이션의 기능 이력들을 살펴보려면 아래 페이지를 클릭해주세요.
 - v0.1.0
 
