@@ -25,7 +25,7 @@
 <summary>Loadbalancer</summary>
 <div markdown="2">
 
-* [1. 로드밸런서 구성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C-%EA%B5%AC%EC%84%B1) 
+* [1. 로드밸런서 구성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/1.-%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C-%EA%B5%AC%EC%84%B1) 
 
 </div>
 </details>
