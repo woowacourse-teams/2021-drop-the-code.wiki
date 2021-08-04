@@ -20,6 +20,8 @@
 * [4. Jenkins 실습](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/4.-Jenkins-%EC%8B%A4%EC%8A%B5)
 
 </div>
+</details>
+<details>
 <summary>Loadbalancer</summary>
 <div markdown="2">
 
