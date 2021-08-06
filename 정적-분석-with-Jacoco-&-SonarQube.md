@@ -174,5 +174,70 @@ jacocoTestCoverageVerification {
 }
 ```
 
+## SonarQube
+버그, 코드 스멜, 보안 취약점을 발견할 목적으로 정적 코드 분석으로 자동 리뷰를 수행하기 위한 지속적인 코드 품질 검사용 오픈 소스 플랫폼
+
+### ubuntu에 설치
+```
+docker pull sonarqube
+```
+```
+docker run -d --name sonarqube -p 9000:9000 sonarqube
+```
+
+### 설정
+
+접속
+http://[EC2 인스턴스 public ip]:9000
+
+기본 계정
+id: admin
+password: admin
+
+프로젝트 생성
+<img width="1440" alt="스크린샷 2021-08-07 오전 2 35 39" src="https://user-images.githubusercontent.com/45876793/128550180-70c8d41b-ba31-4d6a-bb50-0a197104f43e.png">
+
+
+<img width="1440" alt="스크린샷 2021-08-07 오전 2 34 56" src="https://user-images.githubusercontent.com/45876793/128550246-99b107a5-b0c2-4ed8-8763-85ab83bef63f.png">
+
+토큰 발급
+<img width="1437" alt="스크린샷 2021-08-07 오전 2 30 51" src="https://user-images.githubusercontent.com/45876793/128550280-024e5fc9-1784-4db2-9b14-44f2875a89b7.png">
+
+### 프로젝트에서 설정
+
+1. 플러그인 추가
+```groovy
+plugins {
+    id "org.sonarqube" version "3.3"
+}
+```
+2. 프로퍼티 설정
+```groovy
+sonarqube {
+    properties {
+        property "sonar.projectKey", "dropthecode"
+        property "sonar.host.url", "${sonarQube 인스턴스 ip:9000}"
+        property "sonar.language", "java"
+        property "sonar.sourceEncoding", "UTF-8"
+        property "sonar.sources", "src/main/java"
+        property "sonar.tests", "src/test/java"
+        property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml" // jacoco xml 파일 위치
+        property "sonar.java.binaries", "${buildDir}/classes"
+        property "sonar.test.inclusions", "**/*Test.java"
+        property "sonar.exclusions", "**/util/**, **/support/**, **/dto/**" // 제외할 클래스들 
+    }
+}
+```
+
+* jacoco에서 exclude에 코드 커버리지 검사를 하지 않을 클래스를 설정해줘도, sonarQube에는 적용되지 않는다. 따라서 sonarQube에서도 해당 클래스를 제외하고 싶다면 `sonar.exclusions` 설정을 해줘야한다.
+
+### 실행
+test 실행 후 `./gradlew sonarqube -Dsonar.login=${위에서 발급 받은 토큰}
+
+## Jenkins 연동
+(null)
+
+
 ### reference
 - https://velog.io/@lxxjn0/%EC%BD%94%EB%93%9C-%EB%B6%84%EC%84%9D-%EB%8F%84%EA%B5%AC-%EC%A0%81%EC%9A%A9%EA%B8%B0-2%ED%8E%B8-JaCoCo-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0#jacoco-%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8-%EC%B6%94%EA%B0%80
+- https://stackoverflow.com/questions/41724423/how-can-i-exclude-files-of-the-code-coverage-of-sonarqube-using-jacoco-maven-plu
