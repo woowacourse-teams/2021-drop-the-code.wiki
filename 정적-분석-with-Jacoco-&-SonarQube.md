@@ -235,7 +235,7 @@ sonarqube {
 test 실행 후 `./gradlew sonarqube -Dsonar.login=${위에서 발급 받은 토큰}
 
 ## Jenkins 연동
-(null)
+(null)😭
 
 
 ### reference
