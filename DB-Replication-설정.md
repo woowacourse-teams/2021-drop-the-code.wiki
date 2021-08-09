@@ -1,0 +1,1 @@
+[Replication 설정](https://ykarma1996.tistory.com/83)
