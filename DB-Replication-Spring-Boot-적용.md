@@ -10,10 +10,32 @@
 
 ```
 ### application-prod.properties
+
+### master db
+datasource.url=${DATASOURCE_URL}
+datasource.username=${DATASOURCE_USERNAME}
+datasource.password=${DATASOURCE_PASSWORD}
+
+### slave-1 db
+datasource.slave.slave1.name=slave-1
+datasource.slave.slave1.url=${SLAVE1_URL}
+
+### slave-2 db
+datasource.slave.slave2.name=slave-2
+datasource.slave.slave2.url=${SLAVE2_URL}
+
+### sql 로깅 설정
+logging.level.org.hibernate.SQL=debug
+logging.level.org.hibernate.type=trace
+logging.level.org.hibernate.type.descriptor.sql=trace
 ```
 
 ```
 ### application-dev.properties
+
+datasource.url=${DATASOURCE_URL}
+datasource.username=${DATASOURCE_USERNAME}
+datasource.password=${DATASOURCE_PASSWORD}
 ```
 
 ### `변경사항-2` 여러 개의 Datasource를 사용하도록 설정, Multi Datasource
