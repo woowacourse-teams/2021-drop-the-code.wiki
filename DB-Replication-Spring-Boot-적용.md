@@ -39,7 +39,51 @@ datasource.username=${DATASOURCE_USERNAME}
 datasource.password=${DATASOURCE_PASSWORD}
 ```
 
-### `변경사항-2` `DataSourceAutoConfiguration` 비활성화 및 Hibernate 설정 직접 주입
+### `변경사항-2` 여러 개의 Datasource를 사용하도록 설정
+* 위에서 설정한 Master DB와 Slave DB들의 url에 대한 properties에 대한 설정을 객체로 가져오는 설정
+* Oauth Login에서 사용한 oauth-properties를 가져오는 걸 생각하면 이해하기 쉬움
+
+```
+# repository.replication.CustomDataSourceProperties;
+
+@Getter
+@Setter
+@ConfigurationProperties(prefix = "datasource")
+public class CustomDataSourceProperties {
+    private String url;
+    private String username;
+    private String password;
+    private final Map<String, Slave> slave = new HashMap<>();
+
+    @Getter
+    @Setter
+    public static class Slave {
+        private String name;
+        private String url;
+    }
+}
+```
+
+* Slave List 중에서 부하를 분산하기 위해 한 번씩 번갈아가면서 사용하기 위한 `CircularList`를 생성
+```java
+public class CircularList<T> {
+    private final List<T> list;
+    private Integer counter = 0;
+
+    public CircularList(List<T> list) {
+        this.list = list;
+    }
+
+    public T getOne() {
+        if (counter + 1 >= list.size()) {
+            counter = -1;
+        }
+        return list.get(++counter);
+    }
+}
+```
+
+### `변경사항-3` `DataSourceAutoConfiguration` 비활성화 및 Hibernate 설정 직접 주입
 * Spring Boot의 `DataSourceAutoConfiguration`을 사용하면 여러 개의 DataSource를 등록할 수 없다.
 * `DataSourceAutoConfiguration`을 비활성화하는 @Configuration을 추가해야 한다.
 * 그런데 이 `DataSourceAutoConfiguration`을 포기하면 기존의 application.properties를 사용하여 설정하던 Hibernate 설정들이 자동으로 등록되지 않는다.
@@ -137,6 +181,3 @@ public class CustomDataSourceConfig {
 }
 
 ```
-
-### `변경사항-3` 여러 개의 Datasource를 사용하도록 설정, Multi Datasource
-
