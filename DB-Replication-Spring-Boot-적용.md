@@ -43,7 +43,7 @@ datasource.password=${DATASOURCE_PASSWORD}
 * 위에서 설정한 Master DB와 Slave DB들의 url에 대한 properties에 대한 설정을 객체로 가져오는 설정
 * Oauth Login에서 사용한 oauth-properties를 가져오는 걸 생각하면 이해하기 쉬움
 
-```
+```java
 # repository.replication.CustomDataSourceProperties;
 
 @Getter
