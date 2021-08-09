@@ -29,3 +29,14 @@
 
 </div>
 </details>
+
+</div>
+</details>
+<details>
+<summary>DB Replication</summary>
+<div markdown="3">
+
+* [DB Replication](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/DB-Replication)
+
+</div>
+</details>
