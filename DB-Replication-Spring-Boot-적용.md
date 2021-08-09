@@ -43,8 +43,8 @@ datasource.password=${DATASOURCE_PASSWORD}
 * 위에서 설정한 Master DB와 Slave DB들의 url에 대한 properties에 대한 설정을 객체로 가져오는 설정
 * Oauth Login에서 사용한 oauth-properties를 가져오는 걸 생각하면 이해하기 쉬움
 
+### prod-properties의 datasource 설정을 직접 가져옴
 ```java
-# repository.replication.CustomDataSourceProperties;
 
 @Getter
 @Setter
@@ -64,6 +64,7 @@ public class CustomDataSourceProperties {
 }
 ```
 
+### Slave Datasource 중 하나를 사용하기 위한 CircularList 구현
 * Slave List 중에서 Slave의 부하를 분산하기 위해 한 번씩 번갈아가면서 사용하기 위한 `CircularList`를 생성
 ```java
 public class CircularList<T> {
@@ -83,7 +84,8 @@ public class CircularList<T> {
 }
 ```
 
-* 이제 `readOnly가 true`로 설정되어 있는 Transaction은 slave 중 하나의 datatsource를 사용하도록 지정
+### AbstractRoutingDataSource를 상속하여 동적으로 Datasource 동적으로 사용할 수 있게 함
+* `readOnly가 true`로 설정되어 있는 Transaction은 slave 중 하나의 datatsource를 사용하도록 지정
 * 나머지는 master datasource를 사용
 ```java
 public class ReplicationRoutingDataSource extends AbstractRoutingDataSource {
