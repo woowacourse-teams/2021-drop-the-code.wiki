@@ -29,7 +29,7 @@
 * 왼쪽(Master DB) 당연히 Master DB에는 적용되었음
 * 오른쪽(Slave-1 DB) Slave DB에도 Master에서 Insert한 유저가 똑같이 추가되어있음
 
-### Master DB에서 Member 테이블에 특정 유저를 삽입
+### Master DB에서 Member 테이블에 특정 유저를 삭제
 ![스크린샷 2021-08-10 오전 5 30 45](https://user-images.githubusercontent.com/32974201/128770595-ffd98d40-1ff9-4b60-b62b-e08d27b222ec.png)
 
 * 왼쪽(Master DB) 당연히 Master DB에는 적용되었음
