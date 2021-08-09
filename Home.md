@@ -39,7 +39,8 @@
 <div markdown="3">
 <br/>
 
-* [DB Replication](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/DB-Replication)
+1. [DB Replication 인프라 구성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/DB-Replication-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B5%AC%EC%84%B1)
+2. [DB Replication Spring Boot 적용](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/DB-Replication-Spring-Boot-%EC%A0%81%EC%9A%A9)
 
 </div>
 </details>
