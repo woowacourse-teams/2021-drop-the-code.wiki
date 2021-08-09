@@ -9,6 +9,7 @@
 * DB Replication 인프라 구성은 개발 서버의 DB에는 적용하지 않을 예정(Prod, 운영 서버에만 적용)
 * 기존 개발서버, 운영서버는 같은 prod properties로 실행하고 있었기 때문에 분리할 필요가 있음
 
+### Master/Slave URL과 Name에 대한 설정 Properties에 추가
 ```
 ### application-prod.properties
 
@@ -130,6 +131,7 @@ public class ReplicationRoutingDataSource extends AbstractRoutingDataSource {
 * 결국 직접 DataSourceConfiguration을 직접 작성하여 `DataSourceAutoConfiguration 비활성화`하고 `Hibernate 설정을 직접 주입`해줘야 한다.
 * 특히 Table, Column에 대한 네이밍 전략까지 직접 지정해줘야 한다.
 
+### Hibernate 설정 properties에 추가
 ```
 ### application-prod.properties
 spring.jpa.properties.hibernate.show_sql=false
@@ -156,6 +158,7 @@ datasource.password=${DATASOURCE_PASSWORD}
 
 ```
 
+### Hibernate properties 설정 JpaProperties로 가져오고 entityManagerFactory에 직접 주입
 ```java
 @Configuration
 @Profile("prod")
