@@ -83,6 +83,42 @@ public class CircularList<T> {
 }
 ```
 
+* 이제 `readOnly가 true`로 설정되어 있는 Transaction은 slave 중 하나의 datatsource를 사용하도록 지정
+* 나머지는 master datasource를 사용
+```java
+public class ReplicationRoutingDataSource extends AbstractRoutingDataSource {
+
+    private CircularList<String> dataSourceNameList;
+
+    @Override
+    public void setTargetDataSources(Map<Object, Object> targetDataSources) {
+        super.setTargetDataSources(targetDataSources);
+
+        dataSourceNameList = new CircularList<>(
+                targetDataSources.keySet()
+                                 .stream()
+                                 .filter(key -> key.toString().contains("slave"))
+                                 .map(key -> key.toString())
+                                 .collect(Collectors.toList())
+        );
+    }
+    @Override
+    protected Object determineCurrentLookupKey() {
+        // readOnly가 true인 경우 
+        boolean isReadOnly = TransactionSynchronizationManager.isCurrentTransactionReadOnly();
+        if(isReadOnly) {
+            // slave를 사용하는 경우 확인하기 위한 로깅 설정
+            logger.info("Connection Slave");
+            return dataSourceNameList.getOne();
+        } else {
+            // master를 사용하는 경우 확인하기 위한 로깅 설정
+            logger.info("Connection Master");
+            return "master";
+        }
+    }
+}
+```
+
 ### `변경사항-3` `DataSourceAutoConfiguration` 비활성화 및 Hibernate 설정 직접 주입
 * Spring Boot의 `DataSourceAutoConfiguration`을 사용하면 여러 개의 DataSource를 등록할 수 없다.
 * `DataSourceAutoConfiguration`을 비활성화하는 @Configuration을 추가해야 한다.
@@ -181,3 +217,4 @@ public class CustomDataSourceConfig {
 }
 
 ```
+* 
