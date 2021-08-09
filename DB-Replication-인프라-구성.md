@@ -2,8 +2,8 @@
 
 ## Replication 구성 방법
 * 기존 ProductionDB EC2 인스턴스를 AMI로 이미지화
-* AMI를 사용하여 Slave-1, Slave-2 EC2를 띄운다.
-* 아래 Replication 설정을 해준다.
+* AMI를 사용하여 Slave-1, Slave-2와 같이 구분할 수 있는 Name Tag와 함께 EC2를 띄운다.
+* 각 DB 인스턴스에 Replication 설정을 해준다.
   * [Replication 설정](https://ykarma1996.tistory.com/83)
   * MASTER는 server-id=1
   * Slave-1은 server-id=2
