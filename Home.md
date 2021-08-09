@@ -15,10 +15,10 @@
 <div markdown="1">
 <br/>
 
-* [1. Jenkins 설치](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/1.-Jenkins-%EC%84%A4%EC%B9%98) 
-* [2. Jenkins 설정](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/2.-Jenkins-%EC%84%A4%EC%A0%95)
-* [3. Jenkins Job 생성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/3.-Jenkins-Job-%EC%83%9D%EC%84%B1)
-* [4. Jenkins 실습](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/4.-Jenkins-%EC%8B%A4%EC%8A%B5)
+1. [Jenkins 설치](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/1.-Jenkins-%EC%84%A4%EC%B9%98) 
+2. [Jenkins 설정](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/2.-Jenkins-%EC%84%A4%EC%A0%95)
+3. [Jenkins Job 생성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/3.-Jenkins-Job-%EC%83%9D%EC%84%B1)
+4. [Jenkins 실습](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/4.-Jenkins-%EC%8B%A4%EC%8A%B5)
 
 </div>
 </details>
@@ -27,7 +27,7 @@
 <div markdown="2">
 <br/>
 
-* [1. 로드밸런서 구성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/1.-%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C-%EA%B5%AC%EC%84%B1) 
+1. [로드밸런서 구성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/1.-%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C-%EA%B5%AC%EC%84%B1) 
 
 </div>
 </details>
