@@ -20,3 +20,17 @@
 
 ## 최종 결과
 ![스크린샷 2021-08-09 오후 3 39 56](https://user-images.githubusercontent.com/32974201/128668325-941415b2-ae3f-40ea-b87e-77734cf8eb74.png)
+
+## 테스트
+
+### Master DB에서 Member 테이블에 특정 유저를 삽입
+![스크린샷 2021-08-10 오전 5 30 45](https://user-images.githubusercontent.com/32974201/128770544-b9f893bd-5cf8-4155-b6fe-935b61d6a590.png)
+
+* 왼쪽(Master DB) 당연히 Master DB에는 적용되었음
+* 오른쪽(Slave-1 DB) Slave DB에도 Master에서 Insert한 유저가 똑같이 추가되어있음
+
+### Master DB에서 Member 테이블에 특정 유저를 삽입
+![스크린샷 2021-08-10 오전 5 30 45](https://user-images.githubusercontent.com/32974201/128770595-ffd98d40-1ff9-4b60-b62b-e08d27b222ec.png)
+
+* 왼쪽(Master DB) 당연히 Master DB에는 적용되었음
+* 오른쪽(Slave-1 DB) Slave DB에도 Master에서 Delete한 유저가 똑같이 삭제되어있음
