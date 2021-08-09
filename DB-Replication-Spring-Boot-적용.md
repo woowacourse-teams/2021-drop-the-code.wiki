@@ -159,6 +159,16 @@ datasource.password=${DATASOURCE_PASSWORD}
 ```
 
 ### Hibernate properties 설정 JpaProperties로 가져오고 entityManagerFactory에 직접 주입
+#### `LazyConnectionDataSourceProxy`을 사용하는 이유
+
+> 1. Spring은 기본적으로 트랜잭션을 시작할 때 쿼리가 실행되기도 전에 DataSource를 정해놓는다.
+> (TransactionManager 식별 -> DataSource에서 Connection 가져오고 -> Transaction 동기화(Synchronization)
+> 2. Transaction이 시작되면 같은 DataSource만을 이용한다.
+
+* 우리가 원하는 방식은 쿼리를 실행할 때 DataSource를 정할 수 있도록 미리 DataSource 정하지 않고 늦춰주도록 구현
+
+
+* https://tjdrnr05571.tistory.com/15
 ```java
 @Configuration
 @Profile("prod")
@@ -224,4 +234,16 @@ public class CustomDataSourceConfig {
 }
 
 ```
-* 
+
+## 테스트
+
+### GET /teachers?language=java
+
+### Transaction 의존 구성
+* TeacherService findAll(readOnly)
+  * LanguageService - `findAllLanguages(readOnly)`
+  * SkillService - `findAllSkills(readOnly)`
+  * TeacherRepository - `findAllTeacher`
+
+### 눈으로 확인
+
