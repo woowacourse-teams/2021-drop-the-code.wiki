@@ -2,6 +2,7 @@
 * `@Transactional(readOnly=true)`로 지정된 메소드에서 나가는 쿼리는 Slave DB에만 쿼리가 나가게 설정
 * 위와 같이 설정하더라도 `Transactional의 기존 기능`이 정상적으로 동작
 * 위와 같이 설정하더라도 `JPA의 기본 동작`에 영향이 없도록 설정
+* 추후 고민...
 
 ### `변경사항-1` application-prod.properties와 application-dev.properties로 분리
 * DB Replication 인프라 구성은 개발 서버의 DB에는 적용하지 않을 예정(Prod, 운영 서버에만 적용)
