@@ -64,7 +64,7 @@ public class CustomDataSourceProperties {
 }
 ```
 
-* Slave List 중에서 부하를 분산하기 위해 한 번씩 번갈아가면서 사용하기 위한 `CircularList`를 생성
+* Slave List 중에서 Slave의 부하를 분산하기 위해 한 번씩 번갈아가면서 사용하기 위한 `CircularList`를 생성
 ```java
 public class CircularList<T> {
     private final List<T> list;
