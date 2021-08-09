@@ -39,8 +39,39 @@ datasource.username=${DATASOURCE_USERNAME}
 datasource.password=${DATASOURCE_PASSWORD}
 ```
 
-### `변경사항-2` 여러 개의 Datasource를 사용하도록 설정, Multi Datasource Configuration
+### `변경사항-2` `DataSourceAutoConfiguration` 비활성화 및 Hibernate 설정 직접 주입
 * Spring Boot의 `DataSourceAutoConfiguration`을 사용하면 여러 개의 DataSource를 등록할 수 없다.
+* `DataSourceAutoConfiguration`을 비활성화하는 @Configuration을 추가해야 한다.
+* 그런데 이 `DataSourceAutoConfiguration`을 포기하면 기존의 application.properties를 사용하여 설정하던 Hibernate 설정들이 자동으로 등록되지 않는다.
+* 결국 직접 DataSourceConfiguration을 직접 작성하여 `DataSourceAutoConfiguration 비활성화`하고 `Hibernate 설정을 직접 주입`해줘야 한다.
+
+```
+### application-prod.properties
+spring.jpa.properties.hibernate.show_sql=false
+spring.jpa.properties.hibernate.generate-ddl=false
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.properties.hibernate.jdbc.lob.non_contextual_creation=true
+# 이 X같은 설정때문에 에어랑 3시간 날린듯....
+# 참고 - https://velog.io/@mumuni/Hibernate5-Naming-Strategy-%EA%B0%84%EB%8B%A8-%EC%A0%95%EB%A6%AC 참고
+# 이 설정은 Column과 Table의 명칭을 정하는 기준이 되는 전략에 대한 설정
+# SpringPhysicalNamingStrategy - camel case를 underscore 형태로 변경
+# PhysicalNamingStrategyStandardImpl - 기본 변수명을 그대로 사용
+spring.jpa.properties.hibernate.physical_naming_strategy=org.springframework.boot.orm.jpa.hibernate.SpringPhysicalNamingStrategy
+
+... 
+
+### master db
+datasource.url=${DATASOURCE_URL}
+datasource.username=${DATASOURCE_USERNAME}
+datasource.password=${DATASOURCE_PASSWORD}
+
+### slave-1 db
+datasource.slave.slave1.name=slave-1
+datasource.slave.slave1.url=${SLAVE1_URL}
+
+...
+
+```
 
 ### `변경사항-3` 여러 개의 Datasource를 사용하도록 설정, Multi Datasource
 
