@@ -44,6 +44,7 @@ datasource.password=${DATASOURCE_PASSWORD}
 * `DataSourceAutoConfiguration`을 비활성화하는 @Configuration을 추가해야 한다.
 * 그런데 이 `DataSourceAutoConfiguration`을 포기하면 기존의 application.properties를 사용하여 설정하던 Hibernate 설정들이 자동으로 등록되지 않는다.
 * 결국 직접 DataSourceConfiguration을 직접 작성하여 `DataSourceAutoConfiguration 비활성화`하고 `Hibernate 설정을 직접 주입`해줘야 한다.
+* 특히 Table, Column에 대한 네이밍 전략까지 직접 지정해줘야 한다.
 
 ```
 ### application-prod.properties
@@ -57,6 +58,7 @@ spring.jpa.properties.hibernate.jdbc.lob.non_contextual_creation=true
 # 이 설정은 Column과 Table의 명칭을 정하는 기준이 되는 전략에 대한 설정
 # SpringPhysicalNamingStrategy - camel case를 underscore 형태로 변경
 # PhysicalNamingStrategyStandardImpl - 기본 변수명을 그대로 사용
+
 spring.jpa.properties.hibernate.physical_naming_strategy=org.springframework.boot.orm.jpa.hibernate.SpringPhysicalNamingStrategy
 
 ... 
@@ -66,11 +68,73 @@ datasource.url=${DATASOURCE_URL}
 datasource.username=${DATASOURCE_USERNAME}
 datasource.password=${DATASOURCE_PASSWORD}
 
-### slave-1 db
-datasource.slave.slave1.name=slave-1
-datasource.slave.slave1.url=${SLAVE1_URL}
-
 ...
+
+```
+
+```java
+@Configuration
+@Profile("prod")
+@EnableAutoConfiguration(exclude = {DataSourceAutoConfiguration.class})
+@EnableConfigurationProperties(CustomDataSourceProperties.class)
+public class CustomDataSourceConfig {
+
+    private final CustomDataSourceProperties databaseProperty;
+    private final JpaProperties jpaProperties;
+
+    public CustomDataSourceConfig(CustomDataSourceProperties databaseProperty, JpaProperties jpaProperties) {
+        this.databaseProperty = databaseProperty;
+        this.jpaProperties = jpaProperties;
+    }
+
+    public DataSource createDataSource(String url) {
+        return DataSourceBuilder.create()
+                                .type(HikariDataSource.class)
+                                .url(url)
+                                .driverClassName("com.mysql.cj.jdbc.Driver")
+                                .username(databaseProperty.getUsername())
+                                .password(databaseProperty.getPassword())
+                                .build();
+    }
+
+    @Bean
+    public DataSource routingDataSource() {
+        DataSource master = createDataSource(databaseProperty.getUrl());
+
+        Map<Object, Object> dataSourceMap = new LinkedHashMap<>();
+        dataSourceMap.put("master", master);
+        databaseProperty.getSlave()
+                        .forEach((key, value) -> dataSourceMap.put(value.getName(), createDataSource(value.getUrl())));
+
+        ReplicationRoutingDataSource replicationRoutingDataSource = new ReplicationRoutingDataSource();
+        replicationRoutingDataSource.setDefaultTargetDataSource(master);
+        replicationRoutingDataSource.setTargetDataSources(dataSourceMap);
+        return replicationRoutingDataSource;
+    }
+
+    @Bean
+    public DataSource dataSource() {
+        return new LazyConnectionDataSourceProxy(routingDataSource());
+    }
+
+    @Bean
+    public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
+        EntityManagerFactoryBuilder entityManagerFactoryBuilder = createEntityManagerFactoryBuilder(jpaProperties);
+        return entityManagerFactoryBuilder.dataSource(dataSource()).packages("com.wootech.dropthecode").build();
+    }
+
+    private EntityManagerFactoryBuilder createEntityManagerFactoryBuilder(JpaProperties jpaProperties) {
+        AbstractJpaVendorAdapter vendorAdapter = new HibernateJpaVendorAdapter();
+        return new EntityManagerFactoryBuilder(vendorAdapter, jpaProperties.getProperties(), null);
+    }
+
+    @Bean
+    public PlatformTransactionManager transactionManager(EntityManagerFactory entityManagerFactory) {
+        JpaTransactionManager tm = new JpaTransactionManager();
+        tm.setEntityManagerFactory(entityManagerFactory);
+        return tm;
+    }
+}
 
 ```
 
