@@ -13,6 +13,7 @@
 <details>
 <summary>Jenkins</summary>
 <div markdown="1">
+<br/>
 
 * [1. Jenkins 설치](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/1.-Jenkins-%EC%84%A4%EC%B9%98) 
 * [2. Jenkins 설정](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/2.-Jenkins-%EC%84%A4%EC%A0%95)
@@ -24,6 +25,7 @@
 <details>
 <summary>Loadbalancer</summary>
 <div markdown="2">
+<br/>
 
 * [1. 로드밸런서 구성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/1.-%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C-%EA%B5%AC%EC%84%B1) 
 
@@ -35,6 +37,7 @@
 <details>
 <summary>DB Replication</summary>
 <div markdown="3">
+<br/>
 
 * [DB Replication](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/DB-Replication)
 
