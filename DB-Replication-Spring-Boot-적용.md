@@ -109,10 +109,12 @@ public class ReplicationRoutingDataSource extends AbstractRoutingDataSource {
         if(isReadOnly) {
             // slave를 사용하는 경우 확인하기 위한 로깅 설정
             logger.info("Connection Slave");
+            // 위에서 CircularList에서 Slave 중에 하나를 사용
             return dataSourceNameList.getOne();
         } else {
             // master를 사용하는 경우 확인하기 위한 로깅 설정
             logger.info("Connection Master");
+            // master 사용
             return "master";
         }
     }
