@@ -248,7 +248,7 @@ public class CustomDataSourceConfig {
 #### Slave를 사용한 부모 트랜잭션 생성 및 자식 트랜잭션이 부모 트랜잭션에 포함됨
 ![스크린샷 2021-08-10 오전 8 29 29](https://user-images.githubusercontent.com/32974201/128790273-22c49ca2-4925-41ac-9850-c3d863d5ef3d.png)
 #### 부모 트랜잭션 실행
-![스크린샷 2021-08-10 오전 8 38 50](https://user-images.githubusercontent.com/32974201/128787567-2bc613ee-eac9-414c-8e4a-0b67bdeb46ea.png)
+![스크린샷 2021-08-10 오전 8 38 50](https://user-images.githubusercontent.com/32974201/128790283-9acd42f6-40cf-4721-a8c0-b32388e34c8b.png)
 #### 트랜잭션 커밋 및 종료
 ![스크린샷 2021-08-09 오후 9 22 26](https://user-images.githubusercontent.com/32974201/128787571-c4e8547f-154a-4c36-8793-144e8b4c6b1a.png)
 
@@ -269,14 +269,8 @@ public class CustomDataSourceConfig {
 
 ### 눈으로 확인
 #### Slave를 사용한 부모 트랜잭션 생성 및 자식 트랜잭션이 부모 트랜잭션에 포함됨
-![스크린샷 2021-08-10 오전 8 29 29](https://user-images.githubusercontent.com/32974201/128787462-a55f45d2-1330-4f91-955f-213a8690b885.png)
-#### 부모 트랜잭션 실행
-![스크린샷 2021-08-10 오전 8 38 50](https://user-images.githubusercontent.com/32974201/128787567-2bc613ee-eac9-414c-8e4a-0b67bdeb46ea.png)
+![스크린샷 2021-08-10 오전 9 02 57](https://user-images.githubusercontent.com/32974201/128790398-c0b161cf-5390-4a5d-905f-c818484f4286.png)
 #### 트랜잭션 커밋 및 종료
-![스크린샷 2021-08-09 오후 9 22 26](https://user-images.githubusercontent.com/32974201/128787571-c4e8547f-154a-4c36-8793-144e8b4c6b1a.png)
+![스크린샷 2021-08-10 오전 9 14 43](https://user-images.githubusercontent.com/32974201/128790402-1c216d88-2aba-4a80-a057-15d316cf55e5.png)
 #### Master를 사용한 부모 트랜잭션 생성 및 자식 트랜잭션이 부모 트랜잭션에 포함됨
-![스크린샷 2021-08-10 오전 8 29 29](https://user-images.githubusercontent.com/32974201/128787462-a55f45d2-1330-4f91-955f-213a8690b885.png)
-#### 부모 트랜잭션 실행
-![스크린샷 2021-08-10 오전 8 38 50](https://user-images.githubusercontent.com/32974201/128787567-2bc613ee-eac9-414c-8e4a-0b67bdeb46ea.png)
-#### 트랜잭션 커밋 및 종료
-![스크린샷 2021-08-09 오후 9 22 26](https://user-images.githubusercontent.com/32974201/128787571-c4e8547f-154a-4c36-8793-144e8b4c6b1a.png)
+![스크린샷 2021-08-10 오전 9 15 40](https://user-images.githubusercontent.com/32974201/128790411-756e99c7-397c-4933-8d52-c288182713bb.png)
