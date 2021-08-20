@@ -139,7 +139,6 @@ spring.jpa.properties.hibernate.generate-ddl=false
 spring.jpa.properties.hibernate.format_sql=true
 spring.jpa.properties.hibernate.jdbc.lob.non_contextual_creation=true
 
-# 이 X같은 설정때문에 에어랑 3시간 날린듯....
 # 참고 - https://velog.io/@mumuni/Hibernate5-Naming-Strategy-%EA%B0%84%EB%8B%A8-%EC%A0%95%EB%A6%AC 참고
 # 이 설정은 Column과 Table의 명칭을 정하는 기준이 되는 전략에 대한 설정
 # SpringPhysicalNamingStrategy - camel case를 underscore 형태로 변경
