@@ -14,6 +14,7 @@
 <summary>인프라 개요</summary>
 <div markdown="1">
 <br/>
+
 1. [인프라 개선 과정](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B0%9C%EC%84%A0-%EA%B3%BC%EC%A0%95)
 </div>
 </details>
@@ -22,6 +23,7 @@
 <summary>Jenkins</summary>
 <div markdown="2">
 <br/>
+
 1. [Jenkins 설치](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/1.-Jenkins-%EC%84%A4%EC%B9%98) 
 2. [Jenkins 설정](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/2.-Jenkins-%EC%84%A4%EC%A0%95)
 3. [Jenkins Job 생성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/3.-Jenkins-Job-%EC%83%9D%EC%84%B1)
@@ -41,6 +43,7 @@
 <summary>DB Replication</summary>
 <div markdown="4">
 <br/>
+
 1. [DB Replication 인프라 구성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/DB-Replication-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B5%AC%EC%84%B1)
 2. [DB Replication Spring Boot 적용](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/DB-Replication-Spring-Boot-%EC%A0%81%EC%9A%A9)
 </div>
