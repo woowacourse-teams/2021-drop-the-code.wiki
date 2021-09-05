@@ -7,40 +7,41 @@
 # DropTheCode WIKI
 새로 배운 내용들과 구현하면서 마주친 이슈 및 해결 방법 등을 공유하는 페이지입니다.
 
-## 백엔드 학습 공유
+## 백엔드 학습 공유\
 ### Application
 ### Infra
+<details>
+<summary>인프라 개요</summary>
+<div markdown="1">
+<br/>
+1. [인프라 개선 과정](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B0%9C%EC%84%A0-%EA%B3%BC%EC%A0%95)
+</div>
+</details>
+
 <details>
 <summary>Jenkins</summary>
 <div markdown="1">
 <br/>
-
 1. [Jenkins 설치](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/1.-Jenkins-%EC%84%A4%EC%B9%98) 
 2. [Jenkins 설정](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/2.-Jenkins-%EC%84%A4%EC%A0%95)
 3. [Jenkins Job 생성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/3.-Jenkins-Job-%EC%83%9D%EC%84%B1)
 4. [Jenkins 실습](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/4.-Jenkins-%EC%8B%A4%EC%8A%B5)
-
 </div>
 </details>
+
 <details>
 <summary>Loadbalancer</summary>
 <div markdown="2">
 <br/>
-
 1. [로드밸런서 구성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/1.-%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C-%EA%B5%AC%EC%84%B1) 
-
 </div>
 </details>
 
-</div>
-</details>
 <details>
 <summary>DB Replication</summary>
 <div markdown="3">
 <br/>
-
 1. [DB Replication 인프라 구성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/DB-Replication-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B5%AC%EC%84%B1)
 2. [DB Replication Spring Boot 적용](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/DB-Replication-Spring-Boot-%EC%A0%81%EC%9A%A9)
-
 </div>
 </details>
