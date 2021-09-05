@@ -2,3 +2,4 @@
 ### Application
 ### Infra
 - [Jenkins](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/Jenkins)
+### Web Socket
