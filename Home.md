@@ -28,6 +28,7 @@
 2. [Jenkins 설정](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/2.-Jenkins-%EC%84%A4%EC%A0%95)
 3. [Jenkins Job 생성](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/3.-Jenkins-Job-%EC%83%9D%EC%84%B1)
 4. [Jenkins 실습](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/4.-Jenkins-%EC%8B%A4%EC%8A%B5)
+5. [Jenkins Slave 노드 추가](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/Jenkins-%EB%B6%80%ED%95%98-%EB%B6%84%EC%82%B0%EC%9D%84-%EC%9C%84%ED%95%9C-Slave-%EB%85%B8%EB%93%9C-%EC%B6%94%EA%B0%80)
 </div>
 </details>
 
