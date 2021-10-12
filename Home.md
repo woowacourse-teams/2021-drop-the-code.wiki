@@ -51,5 +51,12 @@
 </div>
 </details>
 
-### 성능 테스트
-- [성능 튜닝 전](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/%EC%84%B1%EB%8A%A5-%ED%8A%9C%EB%8B%9D-%EC%A0%84)
+
+<details>
+<summary>성능 테스트</summary>
+<div markdown="4">
+<br/>
+### 성능 튜닝 전
+- [성능 튜닝 전 - WAS](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/%EC%84%B1%EB%8A%A5-%ED%8A%9C%EB%8B%9D-%EC%A0%84---WAS)
+</div>
+</details>
