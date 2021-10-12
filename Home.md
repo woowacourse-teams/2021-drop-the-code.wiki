@@ -50,7 +50,9 @@
 2. [DB Replication Spring Boot 적용](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/DB-Replication-Spring-Boot-%EC%A0%81%EC%9A%A9)
 </div>
 </details>
+
 ### 성능 테스트
+
 <details>
 <summary>성능 튜닝 비교</summary>
 <div markdown="1">
