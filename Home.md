@@ -52,4 +52,4 @@
 </details>
 
 ### 성능 테스트
-[성능 튜닝 전](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/%EC%84%B1%EB%8A%A5-%ED%8A%9C%EB%8B%9D-%EC%A0%84)
+- [성능 튜닝 전](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/%EC%84%B1%EB%8A%A5-%ED%8A%9C%EB%8B%9D-%EC%A0%84)
