@@ -52,7 +52,7 @@
 </details>
 
 ### 성능 테스트
-- [JMeter 설치 및 실행 방법]()
+- [JMeter 설치 및 실행 방법](https://github.com/woowacourse-teams/2021-drop-the-code/wiki/JMeter-%EC%84%A4%EC%B9%98-%EB%B0%8F-%EC%8B%A4%ED%96%89-%EB%B0%A9%EB%B2%95)
 
 <details>
 <summary>성능 튜닝 전</summary>
